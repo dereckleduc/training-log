@@ -146,6 +146,63 @@ label{color:#bdcbca}
 .volume-note{font-size:10px;color:#9aabad;margin-top:8px}
 @media(max-width:760px){#volumeProgression{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){#volumeProgression{grid-template-columns:1fr}.volume-weeks{height:90px}}
+
+/* FORGE v22 — consolidated visual polish */
+:root{
+ --forge-bg:#0d1417;--forge-panel:#151f23;--forge-panel-raised:#1a272b;
+ --forge-line:#2b3a3e;--forge-text:#e8efed;--forge-muted:#9aa9a6;
+ --forge-accent:#8bd2bf;--forge-accent-soft:#203b36;
+}
+html,body{background:var(--forge-bg)!important;color:var(--forge-text)!important}
+body{font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+header{background:#111b1f!important;border-bottom:1px solid var(--forge-line)!important;box-shadow:none!important}
+header h1{font-size:18px!important;letter-spacing:.2em!important}
+header p{color:var(--forge-muted)!important}
+main{max-width:1040px!important;padding:22px 24px 40px!important}
+.page{animation:forgeFade .16s ease-out}
+@keyframes forgeFade{from{opacity:.75;transform:translateY(3px)}to{opacity:1;transform:none}}
+.card{background:var(--forge-panel)!important;border:1px solid var(--forge-line)!important;border-radius:13px!important;box-shadow:none!important;padding:16px!important}
+.grid{gap:12px!important}
+h2{font-size:15px!important;font-weight:750!important;letter-spacing:-.015em!important;margin-bottom:12px!important}
+.eyebrow{font-size:9px!important;letter-spacing:.14em!important;color:#9aaba6!important}
+.muted{color:var(--forge-muted)!important;line-height:1.55!important}
+.metric{font-size:25px!important;font-weight:750!important;letter-spacing:-.04em!important}
+.btn,nav button{border-radius:8px!important;font-weight:650!important;transition:background .15s,border-color .15s!important}
+.btn{border:1px solid #3a4b4e!important;background:#202e32!important;color:#e5eeeb!important}
+.btn.primary{background:var(--forge-accent)!important;border-color:var(--forge-accent)!important;color:#10231e!important}
+.btn.danger{background:#351f21!important;border-color:#593638!important;color:#efb5b5!important}
+input,select,textarea{border-radius:8px!important;background:#10191d!important;border:1px solid #35464a!important;color:var(--forge-text)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #8bd2bf44!important;border-color:var(--forge-accent)!important}
+label{font-size:11px!important;color:#c0ceca!important}
+.pill{background:#243b36!important;color:#b9e2d5!important;border:1px solid #35544b!important}
+.empty{background:#192428!important;border:1px dashed #35464a!important;color:var(--forge-muted)!important;border-radius:10px!important}
+.notice{background:#1c302c!important;color:#c4e3d9!important;border:1px solid #34534a!important}
+.entry{border-color:var(--forge-line)!important}
+nav#sideNav{background:#10191d!important;border-right:1px solid var(--forge-line)!important;box-shadow:8px 0 28px #0003!important}
+nav#sideNav:before{color:var(--forge-accent)!important;letter-spacing:.2em!important;font-size:15px!important}
+nav#sideNav button{border:1px solid transparent!important;color:#b5c2be!important}
+nav#sideNav button.active{background:var(--forge-accent-soft)!important;color:var(--forge-accent)!important;border-color:#35564d!important}
+#menuToggle{background:#1c292d!important;border-color:#35464a!important;border-radius:9px!important}
+.dash-hero{background:linear-gradient(125deg,#1a302c,#172328)!important;border:1px solid #35534b!important;border-radius:15px!important;padding:22px!important}
+.dash-hero h2{font-size:23px!important}
+.dash-week-day{background:#121d21!important;border-color:#2b3c40!important;border-radius:9px!important}
+.dash-week-day.is-today{background:#1b302b!important;border-color:var(--forge-accent)!important}
+canvas{max-width:100%}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--forge-accent)!important;outline-offset:2px}
+@media(max-width:760px){
+ main{padding:14px 12px 30px!important}
+ header{padding:15px 14px 15px 62px!important}
+ .card{padding:13px!important;border-radius:11px!important}
+ .grid{gap:9px!important}
+ .dash-hero{padding:17px!important}
+ .dash-hero h2{font-size:21px!important}
+ .metric{font-size:23px!important}
+ .dash-week{gap:4px!important}
+ .dash-week-day{padding:7px 4px!important}
+ .dash-week-date{font-size:17px!important}
+}
+@media(prefers-reduced-motion:reduce){.page{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
 </style></head><body><header><button id="menuToggle" aria-label="Toggle navigation">☰</button><h1>FORGE</h1><p>Strength · Run · Swim · Bike</p></header><main>
 <nav id="sideNav"><button class="active" data-tab="home">Overview</button><button data-tab="log">Log workout</button><button data-tab="progress">Strength progress</button><button data-tab="weight">Body weight</button><button data-tab="plan">Edit plan</button><button data-tab="history">History & backup</button><button data-tab="performance">Performance</button><button data-tab="calendar">Calendar</button><button data-tab="ironman">Ironman</button><button data-tab="recovery">Sleep</button><button data-tab="reports">Reports</button><div id="customizeNav"><button id="customizeToggle" type="button">Customize menu</button><div id="navSettings"><div class="muted">Choose which sections appear in the sidebar.</div><div id="navChecks"></div><button class="btn small" id="showAllNav" type="button">Show all</button></div></div></nav>
 <section class="page active" id="home"><div class="dash-hero"><div class="dash-kicker">FORGE TRAINING SYSTEM</div><h2>Build consistency. Measure progress.</h2><p id="dashDate" class="muted"></p><div class="dash-quote" id="dashQuote"></div><div class="dash-actions"><button class="btn primary" data-go="log">+ Log workout</button><button class="btn" data-go="calendar">View training week</button><button class="btn" data-go="recovery">Morning sleep check-in</button></div></div><div class="grid"><div class="card s4"><div class="eyebrow">Sessions this week</div><div class="metric" id="dashSessions">0</div><div class="muted" id="dashSessionsMeta">Monday to Sunday</div></div><div class="card s4"><div class="eyebrow">Training time</div><div class="metric" id="dashMinutes">0h</div><div class="muted">Logged this week</div></div><div class="card s4"><div class="eyebrow">Consistency streak</div><div class="metric" id="dashStreak">0 days</div><div class="muted">Consecutive days with training</div></div><div class="card s8"><div class="row"><div class="grow"><h2>Next session</h2><div class="muted">Your next planned workout</div></div><button class="btn small" data-go="calendar">Open calendar</button></div><div id="dashNext"></div></div><div class="card s4"><h2>Sleep check-in</h2><div id="dashSleep"></div><button class="btn" data-go="recovery" style="width:100%;margin-top:10px">Open sleep section</button></div><div class="card s12"><h2>This week's training</h2><div id="dashWeek" class="dash-week"></div></div><div class="card s8"><h2>Body-weight trend</h2><div class="metric" id="homeWeight">—</div><div class="muted" id="homeWeightDate">No weigh-ins yet</div><canvas id="homeWeightChart" width="720" height="230"></canvas><div id="homeWeightEmpty" class="muted"></div></div><div class="card s4"><h2>Training snapshot</h2><div class="dash-stat"><span>Total sessions</span><strong id="homeSessions">0</strong></div><div class="dash-stat"><span>Exercise records</span><strong id="homePRs">0</strong></div><div class="dash-stat"><span>Upcoming planned</span><strong id="dashPlanned">0</strong></div><div class="dash-stat"><span>Plan adherence</span><strong id="dashAdherence">—</strong></div><h2 style="margin-top:18px">Recent sessions</h2><div id="recent" class="muted">No workouts yet.</div></div><div class="card s12"><h2>Training mix</h2><div id="sportSummary" class="grid"></div></div><div class="card s12"><h2>Weekly summary</h2><div id="weeklySummary" class="grid"></div></div><div class="card s12"><h2>Current strength plan</h2><div id="split"></div></div></div></section>
