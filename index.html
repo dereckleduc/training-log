@@ -176,6 +176,7 @@ $('aiSend').onclick=()=>{let m=$('aiPrompt').value.trim();if(!m)return;addAiMess
 $('aiPlan').onclick=()=>{let m='Create a practical four-week training plan based on my actual training history, availability implied by my calendar, recovery check-ins, current fitness and target event. Return a concise week-by-week plan with sessions, duration, intensity and progression. Do not add anything to the calendar; present the draft for review.';addAiMessage('user',m);callAi(m,'plan')};
 $('aiClear').onclick=()=>{$('aiMessages').innerHTML='';addAiMessage('assistant','Chat cleared. Your training log and calendar were not changed.')};
 $('aiPrompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('aiSend').click()}});
-\nrenderAll();drawSportInputs();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./service-worker.js').then(r=>r.update()).catch(()=>{});
+
+renderAll();drawSportInputs();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./service-worker.js').then(r=>r.update()).catch(()=>{});
 })();
 </script></body></html>
