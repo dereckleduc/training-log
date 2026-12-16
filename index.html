@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Training Log</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f4f6f8}
+*{box-sizing:border-box}body{margin:0}header{background:#111827;color:white;padding:22px 18px 18px}
+header h1{margin:0;font-size:1.5rem}header p{margin:5px 0 0;color:#cbd5e1;font-size:.9rem}
+main{max-width:760px;margin:auto;padding:16px}
+nav{display:flex;gap:8px;overflow:auto;margin:0 0 16px}
+nav button,.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:650;background:#e2e8f0;color:#172033;white-space:nowrap}
+nav button.active,.primary{background:#2563eb;color:white}
+.panel{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:1.1rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px}
+label{display:block;font-size:.85rem;font-weight:650;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:16px;background:white;color:#172033}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exercise{padding:12px 0;border-top:1px solid #e5e7eb}
+.exercise:first-of-type{border-top:0}.exercise small{color:#64748b}
+.setrow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.setrow input{padding:10px;min-width:0}
+.muted{color:#64748b;font-size:.88rem}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}.btn{cursor:pointer;min-height:44px}.danger{background:#fee2e2;color:#991b1b}
+.hidden{display:none!important}.stat{font-size:1.5rem;font-weight:750}.entry{padding:10px 0;border-top:1px solid #e5e7eb}
+canvas{width:100%;height:190px;display:block}
+footer{color:#64748b;font-size:.78rem;text-align:center;padding:12px}
+@media(max-width:420px){main{padding:12px}.grid{grid-template-columns:1fr 1fr}.setrow{gap:5px}.setrow input{padding:9px 6px}}
+</style>
+</head>
+<body>
+<header><h1>Training Log</h1><p>Strength sessions · Daily body weight · Your data stays on this device</p></header>
+<main>
+<nav aria-label="Sections">
+<button class="active" data-tab="workout">Workout log</button>
+<button data-tab="weight">Body weight</button>
+<button data-tab="history">History & backup</button>
+</nav>
+<section id="workout">
+<div class="panel">
+<h2>Log a workout</h2>
+<div class="grid">
+<div><label for="date">Date</label><input id="date" type="date"></div>
+<div><label for="kind">Workout</label><select id="kind"><option value="Push">Push</option><option value="Pull-Tuesday">Pull — Tuesday</option><option value="Pull-Friday">Pull — Friday</option></select></div>
+</div>
+<p class="muted" id="workoutHint">Enter the weight and reps for each set. Body weight exercises can be logged as 0 kg with reps.</p>
+<div id="exerciseList"></div>
+<label for="workoutNotes">Session notes (optional)</label><textarea id="workoutNotes" rows="2" placeholder="How did the session feel?"></textarea>
+<button class="btn primary" id="saveWorkout" style="width:100%;margin-top:12px">Save workout</button>
+<p id="workoutMsg" class="muted" aria-live="polite"></p>
+</div>
+<div class="panel"><h2>Current training split</h2><div class="muted">Monday: Push · Tuesday: Pull (lat pulldown) · Thursday: Push · Friday: Pull (cable row). Friday Pull replaces the single-arm lat pulldown with cable rows.</div></div>
+</section>
+<section id="weight" class="hidden">
+<div class="panel">
+<h2>Daily body weight</h2>
+<div class="grid">
+<div><label for="weightDate">Date</label><input id="weightDate" type="date"></div>
+<div><label for="weightValue">Weight (kg)</label><input id="weightValue" type="number" min="0.1" max="500" step="0.1" placeholder="e.g. 78.4"></div>
+</div>
+<label for="weightNotes">Notes (optional)</label><input id="weightNotes" placeholder="Morning, fasted, etc.">
+<button class="btn primary" id="saveWeight" style="width:100%;margin-top:12px">Save body weight</button>
+<p id="weightMsg" class="muted" aria-live="polite"></p>
+</div>
+<div class="panel"><h2>Weight trend</h2><div class="stat" id="latestWeight">—</div><p class="muted" id="weightSub">No entries yet</p><canvas id="chart" width="700" height="220" aria-label="Body weight trend chart"></canvas></div>
+</section>
+<section id="history" class="hidden">
+<div class="panel"><h2>Recent workouts</h2><div id="workoutHistory" class="muted">No workouts saved yet.</div></div>
+<div class="panel"><h2>Body-weight entries</h2><div id="weightHistory" class="muted">No body-weight entries yet.</div></div>
+<div class="panel"><h2>Backup your data</h2><p class="muted">Export a JSON backup regularly. Import it later to restore your logs on this or another device.</p>
+<div class="row"><button class="btn primary" id="exportData">Export backup</button><button class="btn" id="exportCsv">Export CSV</button></div>
+<label for="importFile">Restore JSON backup</label><input id="importFile" type="file" accept="application/json,.json">
+<p id="backupMsg" class="muted" aria-live="polite"></p>
+</div>
+</section>
+<footer>Stored locally in this browser. Clearing browser data may erase records; export backups regularly.</footer>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const today=new Date().toLocaleDateString('en-CA');
+$('date').value=today;$('weightDate').value=today;
+const exercises={
+ Push:[['Incline dumbbell press',3],['Chest fly',3],['Triceps extension',2],['Overhead triceps extension',2],['Behind-the-back lateral raise',3],['Lateral raise',3]],
+ 'Pull-Tuesday':[['Single-arm lat pulldown',4],['Pull across',4],['Inverted fly',2],['Single-arm cable curl',4]],
+ 'Pull-Friday':[['Cable row',4],['Pull across',4],['Inverted fly',2],['Single-arm cable curl',4]]
+};
+let db={workouts:[],weights:[]};
+try{db=JSON.parse(localStorage.getItem('trainingLogDB')||'{"workouts":[],"weights":[]}');}catch(e){}
+function persist(){localStorage.setItem('trainingLogDB',JSON.stringify(db));}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function drawExercises(){
+ const kind=$('kind').value;
+ $('exerciseList').innerHTML=exercises[kind].map(([name,count],i)=>`<div class="exercise"><strong>${escapeHtml(name)}</strong> <small>· ${count} sets · target: failure</small>${Array.from({length:count},(_,j)=>`<div class="setrow"><input type="number" min="0" step="0.5" placeholder="Set ${j+1} kg" aria-label="${name} set ${j+1} weight" data-ex="${i}" data-set="${j}" data-field="kg"><input type="number" min="0" step="1" placeholder="Reps" aria-label="${name} set ${j+1} reps" data-ex="${i}" data-set="${j}" data-field="reps"><input type="text" placeholder="Note" aria-label="${name} set ${j+1} note" data-ex="${i}" data-set="${j}" data-field="note"></div>`).join('')}</div>`).join('');
+}
+$('kind').addEventListener('change',drawExercises);drawExercises();
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+ ['workout','weight','history'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));
+ if(b.dataset.tab==='weight')renderWeights();if(b.dataset.tab==='history')renderHistory();
+}));
+$('saveWorkout').addEventListener('click',()=>{
+ const kind=$('kind').value,date=$('date').value;
+ if(!date){$('workoutMsg').textContent='Choose a date.';return;}
+ const sets={};$('exerciseList').querySelectorAll('[data-ex]').forEach(inp=>{
+  const i=inp.dataset.ex,j=inp.dataset.set,f=inp.dataset.field;
+  sets[i]??=[];sets[i][j]??={};sets[i][j][f]=inp.value.trim();
+ });
+ const items=exercises[kind].map(([name,count],i)=>({name,sets:Array.from({length:count},(_,j)=>sets[i]?.[j]||{})}));
+ db.workouts.push({id:Date.now(),date,kind,items,notes:$('workoutNotes').value.trim()});persist();
+ $('workoutMsg').textContent='Workout saved.';$('workoutNotes').value='';$('exerciseList').querySelectorAll('input').forEach(x=>x.value='');
+});
+$('saveWeight').addEventListener('click',()=>{
+ const date=$('weightDate').value,v=Number($('weightValue').value);
+ if(!date||!Number.isFinite(v)||v<=0||v>500){$('weightMsg').textContent='Enter a valid date and body weight in kg.';return;}
+ db.weights=db.weights.filter(x=>x.date!==date);db.weights.push({date,value:v,note:$('weightNotes').value.trim()});db.weights.sort((a,b)=>a.date.localeCompare(b.date));persist();
+ $('weightMsg').textContent='Body weight saved.';$('weightValue').value='';$('weightNotes').value='';renderWeights();
+});
+function renderWeights(){
+ const a=[...db.weights].sort((x,y)=>y.date.localeCompare(x.date));
+ $('latestWeight').textContent=a.length?a[0].value.toFixed(1)+' kg':'—';
+ $('weightSub').textContent=a.length?`${a[0].date} · ${a.length} recorded day(s)`:'No entries yet';
+ $('weightHistory').innerHTML=a.length?a.slice(0,30).map(x=>`<div class="entry"><strong>${x.date}</strong> — ${x.value.toFixed(1)} kg ${x.note?'· '+escapeHtml(x.note):''}</div>`).join(''):'No body-weight entries yet.';
+ const c=$('chart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+ if(a.length<2){ctx.fillStyle='#64748b';ctx.font='16px system-ui';ctx.fillText(a.length?'Add another entry to see your trend.':'Your trend will appear here.',20,100);return;}
+ const d=[...a].reverse(),vals=d.map(x=>x.value),lo=Math.min(...vals)-1,hi=Math.max(...vals)+1;
+ const x=i=>30+i*(c.width-60)/(d.length-1),y=v=>15+(hi-v)*(c.height-45)/(hi-lo||1);
+ ctx.strokeStyle='#2563eb';ctx.lineWidth=3;ctx.beginPath();d.forEach((v,i)=>i?ctx.lineTo(x(i),y(v.value)):ctx.moveTo(x(i),y(v.value)));ctx.stroke();
+ ctx.fillStyle='#2563eb';d.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v.value),4,0,Math.PI*2);ctx.fill();});
+ ctx.fillStyle='#64748b';ctx.font='12px system-ui';ctx.fillText(lo.toFixed(1)+' kg',5,c.height-10);ctx.fillText(hi.toFixed(1)+' kg',5,15);
+}
+function renderHistory(){
+ $('workoutHistory').innerHTML=db.workouts.length?[...db.workouts].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(w=>`<div class="entry"><strong>${w.date} · ${escapeHtml(w.kind.replace('-',' — '))}</strong>${w.items.map(it=>`<div class="muted">${escapeHtml(it.name)}: ${it.sets.map((s,i)=>`S${i+1} ${s.kg||'—'} kg × ${s.reps||'—'}${s.note?' ('+escapeHtml(s.note)+')':''}`).join(' · ')}</div>`).join('')}${w.notes?`<div class="muted">${escapeHtml(w.notes)}</div>`:''}</div>`).join(''):'No workouts saved yet.';
+ renderWeights();
+}
+$('exportData').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});download(blob,'training-log-backup.json');$('backupMsg').textContent='JSON backup exported.';
+});
+$('exportCsv').addEventListener('click',()=>{
+ const rows=[['date','workout','exercise','set','weight_kg','reps','note']];
+ db.workouts.forEach(w=>w.items.forEach(it=>it.sets.forEach((s,i)=>rows.push([w.date,w.kind,it.name,i+1,s.kg||'',s.reps||'',s.note||'']))));
+ db.weights.forEach(w=>rows.push([w.date,'Body weight','', '',w.value,'',w.note||'']));
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ download(new Blob([csv],{type:'text/csv'}),'training-log.csv');$('backupMsg').textContent='CSV exported.';
+});
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$('importFile').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!Array.isArray(v.workouts)||!Array.isArray(v.weights))throw Error();db=v;persist();renderHistory();$('backupMsg').textContent='Backup restored.';}catch(err){$('backupMsg').textContent='Could not read that backup file.';}e.target.value='';
+});
+renderHistory();renderWeights();
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+})();
+</script>
+</body></html>
