@@ -1,31 +1,32 @@
-# FORGE AI Coach — deployment setup
+# FORGE AI Coach — optional setup
 
-The GitHub Pages app and this Worker are separate. The app UI is committed, but AI responses will remain unavailable until the Worker is deployed and its URL is saved in the app.
+The training log has no checkout, subscription, payment form, or in-app purchase mechanism. AI Coach is optional and locked by default.
 
-## 1. Create a free Gemini API key
-1. Open Google AI Studio: https://aistudio.google.com/apikey
-2. Create an API key and check that the project is eligible for Gemini API free-tier use.
-3. Do not paste the key into GitHub, the app, or a public issue.
+## Important: preventing charges
 
-Free-tier availability and quotas depend on Google's current project eligibility and model limits. The app does not enable paid billing or a paid fallback.
+- Do not attach a billing account to the Google Cloud project used for Gemini API.
+- Confirm in Google AI Studio / Google Cloud that billing is not enabled before creating or using an API key.
+- Keep Cloudflare Workers on its Free plan; do not upgrade or enable paid add-ons.
+- The app cannot inspect or guarantee the billing status of Google or Cloudflare accounts. If you need an absolute guarantee of zero external charges, do not deploy or connect the AI Worker.
+- The browser requires an explicit checkbox confirmation each time the page is opened or refreshed before sending an AI request.
+- The Worker is hard-coded to Gemini 2.5 Flash, limits requests to 5 per IP per UTC day, caps input sizes and output tokens, and counts failed provider attempts too. These controls limit usage; they do not override provider billing settings.
 
-## 2. Create the Cloudflare Worker
-1. Create a Cloudflare account and open Workers & Pages.
-2. Create a Worker named `forge-ai-coach`.
-3. Replace its starter code with the contents of `worker.js` from this repository and deploy.
-4. Under Worker Settings → Variables and Secrets, add a secret named `GEMINI_API_KEY` containing your Gemini key.
-5. Create a Workers KV namespace named `FORGE_LIMITS` and bind it to this Worker with the variable name `RATE_LIMITS`.
-6. Optional: add a text variable `GEMINI_MODEL` if you want to override the default model identifier.
+## 1. Gemini API key
 
-The Worker enforces 30 requests per IP per UTC day using KV. Cloudflare Workers Free includes 100,000 requests/day; check current limits before use. No paid fallback is configured.
+Only proceed if you have verified that billing is disabled for the Google project. Create a key in Google AI Studio and keep it private. Never paste it into the app or GitHub.
 
-## 3. Connect FORGE
-1. Copy the deployed Worker URL (for example, `https://forge-ai-coach.<your-subdomain>.workers.dev`).
-2. Open FORGE → AI Coach.
-3. Paste the Worker URL into the connection field and save it.
-4. Send a short test message.
+## 2. Cloudflare Worker
+
+1. Create a Worker named `forge-ai-coach`.
+2. Paste the contents of `worker.js` and deploy.
+3. Add a secret named `GEMINI_API_KEY`.
+4. Create a Workers KV namespace and bind it as `RATE_LIMITS`.
+5. Keep the account on Cloudflare's Free plan. Do not enable paid features.
+
+## 3. Connect
+
+Paste the Worker URL into FORGE → AI Coach. Each page load starts with AI locked; the billing confirmation checkbox must be deliberately selected before a request can be sent.
 
 ## Data and privacy
-FORGE sends the coach your recent 60 logged workouts, recent planned sessions, recovery check-ins, race events, threshold settings, and training-load estimates with each request. This information is sent to Google Gemini through your Cloudflare Worker to generate a response. Do not use the feature if you do not want this data sent to the AI provider. The API key remains in Cloudflare and is never included in the browser app.
 
-The 30-request limit is per IP per UTC day and depends on the KV binding being configured. The browser also applies a convenience limit of 30 requests/day, which can be reset by clearing local browser storage; the server-side KV limit remains authoritative.
+When enabled, FORGE sends recent workouts, planned sessions, recovery check-ins, race events, threshold settings, and training-load estimates to Google Gemini through your Cloudflare Worker. Do not enable the feature if you do not want this data sent to the provider.
