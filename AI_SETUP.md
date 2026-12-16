@@ -30,3 +30,8 @@ Paste the Worker URL into FORGE → AI Coach. Each page load starts with AI lock
 ## Data and privacy
 
 When enabled, FORGE sends recent workouts, planned sessions, recovery check-ins, race events, threshold settings, and training-load estimates to Google Gemini through your Cloudflare Worker. Do not enable the feature if you do not want this data sent to the provider.
+
+
+## AI plan approval
+
+The AI Coach can return a structured 28-day draft plan. In FORGE, select Generate 4-week plan, review the assumptions and individual sessions, deselect any sessions you do not want, then select Approve selected & add to calendar. Only approved sessions are imported. Existing planned sessions are preserved; exact duplicates are skipped. To enable this feature, redeploy the latest `worker.js` from the repository in your Cloudflare Worker. The Worker returns structured JSON for plan requests and ordinary text for chat requests.
