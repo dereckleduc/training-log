@@ -109,6 +109,51 @@ function drawHistory(){$('workoutHistory').innerHTML=db.workouts.length?db.worko
 
 /* FORGE performance suite: additive data model; existing local history remains intact. */
 db.planned=Array.isArray(db.planned)?db.planned:[];
+/* Four-week plan copied from the user's iCloud calendar (Dec 15, 2026–Jan 11, 2027). */
+if(!db.settings?.forgeFourWeekPlanImported){
+ const forgeFourWeekPlan=[
+ ["2026-12-15","strength","Gym — Pull",null,"Single-arm lat pulldown — 4 sets to failure\nPull across — 4 sets to failure\nInverted fly — 2 sets to failure\nSingle-arm cable curl — 4 sets to failure\n\nTotal: 14 working sets."],
+ ["2026-12-15","run","Easy run — 25 min",25,"5 min warm-up walk at 5.0–5.5 km/h. Then 15 min easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-17","strength","Gym — Push",null,"Incline dumbbell press — 3 sets to failure\nChest fly — 3 sets to failure\nTriceps extension — 2 sets to failure\nOverhead triceps extension — 2 sets to failure\nBehind-the-back lateral raise — 3 sets to failure\nLateral raise — 3 sets to failure\n\nTotal: 16 working sets."],
+ ["2026-12-17","run","Intervals — 6 × 2 min",null,"5 min warm-up: walk/jog at 5.0–7.5 km/h. Main set: 6 rounds of 2 min at 10.0–11.0 km/h, followed by 2 min recovery at 6.0–7.0 km/h. Finish with 5 min walking at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-18","strength","Gym — Pull",null,"Single-arm lat pulldown — 4 sets to failure\nPull across — 4 sets to failure\nInverted fly — 2 sets to failure\nSingle-arm cable curl — 4 sets to failure\n\nTotal: 14 working sets."],
+ ["2026-12-18","run","Easy run — 25 min",25,"5 min warm-up walk at 5.0–5.5 km/h. Then 15 min easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-19","run","Long easy run — 35 min",35,"5 min warm-up walk at 5.0–5.5 km/h. Then 25 min continuous easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-21","run","Easy run — 30 min",30,"5 min warm-up walk at 5.0–5.5 km/h. Then 20 min easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-21","strength","Gym — Push",null,"Incline dumbbell press — 3 sets to failure\nChest fly — 3 sets to failure\nTriceps extension — 2 sets to failure\nOverhead triceps extension — 2 sets to failure\nBehind-the-back lateral raise — 3 sets to failure\nLateral raise — 3 sets to failure\n\nTotal: 16 working sets."],
+ ["2026-12-22","strength","Gym — Pull",null,"Single-arm lat pulldown — 4 sets to failure\nPull across — 4 sets to failure\nInverted fly — 2 sets to failure\nSingle-arm cable curl — 4 sets to failure\n\nTotal: 14 working sets."],
+ ["2026-12-22","run","Easy run — 30 min",30,"5 min warm-up walk at 5.0–5.5 km/h. Then 20 min easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-24","strength","Gym — Push",null,"Incline dumbbell press — 3 sets to failure\nChest fly — 3 sets to failure\nTriceps extension — 2 sets to failure\nOverhead triceps extension — 2 sets to failure\nBehind-the-back lateral raise — 3 sets to failure\nLateral raise — 3 sets to failure\n\nTotal: 16 working sets."],
+ ["2026-12-24","run","Intervals — 5 × 3 min",null,"5 min warm-up walk/jog at 5.0–7.5 km/h. Main set: 5 rounds of 3 min at 10.0–11.0 km/h, followed by 2 min recovery at 6.0–7.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-25","run","Easy run — 30 min",30,"5 min warm-up walk at 5.0–5.5 km/h. Then 20 min easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-25","strength","Gym — Pull",null,"Single-arm lat pulldown — 4 sets to failure\nPull across — 4 sets to failure\nInverted fly — 2 sets to failure\nSingle-arm cable curl — 4 sets to failure\n\nTotal: 14 working sets."],
+ ["2026-12-26","run","Long easy run — 40 min",40,"5 min warm-up walk at 5.0–5.5 km/h. Then 30 min continuous easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-28","run","Easy run — 30 min",30,"5 min warm-up walk at 5.0–5.5 km/h. Then 20 min easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-28","strength","Gym — Push",null,"Incline dumbbell press — 3 sets to failure\nChest fly — 3 sets to failure\nTriceps extension — 2 sets to failure\nOverhead triceps extension — 2 sets to failure\nBehind-the-back lateral raise — 3 sets to failure\nLateral raise — 3 sets to failure\n\nTotal: 16 working sets."],
+ ["2026-12-29","run","Easy run — 35 min",35,"5 min warm-up walk at 5.0–5.5 km/h. Then 25 min easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-29","strength","Gym — Pull",null,"Single-arm lat pulldown — 4 sets to failure\nPull across — 4 sets to failure\nInverted fly — 2 sets to failure\nSingle-arm cable curl — 4 sets to failure\n\nTotal: 14 working sets."],
+ ["2026-12-30","run","Easy run — 25 min (optional)",25,"5 min warm-up walk at 5.0–5.5 km/h. Then 15 min very easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-31","run","Intervals — 4 × 5 min",null,"5 min warm-up walk/jog at 5.0–7.5 km/h. Main set: 4 rounds of 5 min at 10.0–11.0 km/h, followed by 3 min recovery at 6.0–7.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2026-12-31","strength","Gym — Push",null,"Incline dumbbell press — 3 sets to failure\nChest fly — 3 sets to failure\nTriceps extension — 2 sets to failure\nOverhead triceps extension — 2 sets to failure\nBehind-the-back lateral raise — 3 sets to failure\nLateral raise — 3 sets to failure\n\nTotal: 16 working sets."],
+ ["2027-01-02","run","Long easy run — 45 min",45,"5 min warm-up walk at 5.0–5.5 km/h. Then 35 min continuous easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2027-01-04","run","Easy run — 30 min",30,"5 min warm-up walk at 5.0–5.5 km/h. Then 20 min easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2027-01-04","strength","Gym — Push",null,"Incline dumbbell press — 3 sets to failure\nChest fly — 3 sets to failure\nTriceps extension — 2 sets to failure\nOverhead triceps extension — 2 sets to failure\nBehind-the-back lateral raise — 3 sets to failure\nLateral raise — 3 sets to failure\n\nTotal: 16 working sets."],
+ ["2027-01-05","strength","Gym — Pull",null,"Single-arm lat pulldown — 4 sets to failure\nPull across — 4 sets to failure\nInverted fly — 2 sets to failure\nSingle-arm cable curl — 4 sets to failure\n\nTotal: 14 working sets."],
+ ["2027-01-05","run","Easy run — 35 min",35,"5 min warm-up walk at 5.0–5.5 km/h. Then 25 min easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2027-01-07","run","Intervals — 4 × 5 min",null,"5 min warm-up walk/jog at 5.0–7.5 km/h. Main set: 4 rounds of 5 min at 10.0–11.0 km/h, followed by 3 min recovery at 6.0–7.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2027-01-07","strength","Gym — Push",null,"Incline dumbbell press — 3 sets to failure\nChest fly — 3 sets to failure\nTriceps extension — 2 sets to failure\nOverhead triceps extension — 2 sets to failure\nBehind-the-back lateral raise — 3 sets to failure\nLateral raise — 3 sets to failure\n\nTotal: 16 working sets."],
+ ["2027-01-08","strength","Gym — Pull",null,"Single-arm lat pulldown — 4 sets to failure\nPull across — 4 sets to failure\nInverted fly — 2 sets to failure\nSingle-arm cable curl — 4 sets to failure\n\nTotal: 14 working sets."],
+ ["2027-01-08","run","Easy run — 30 min",30,"5 min warm-up walk at 5.0–5.5 km/h. Then 20 min easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2027-01-09","run","Long easy run — 50 min",50,"5 min warm-up walk at 5.0–5.5 km/h. Then 40 min continuous easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2027-01-11","run","Easy run — 35 min",35,"5 min warm-up walk at 5.0–5.5 km/h. Then 25 min easy run at 8.0–9.0 km/h. Finish with 5 min walk at 4.5–5.0 km/h. Treadmill incline: 0%."],
+ ["2027-01-11","strength","Gym — Push",null,"Incline dumbbell press — 3 sets to failure\nChest fly — 3 sets to failure\nTriceps extension — 2 sets to failure\nOverhead triceps extension — 2 sets to failure\nBehind-the-back lateral raise — 3 sets to failure\nLateral raise — 3 sets to failure\n\nTotal: 16 working sets."]
+ ];
+ db.planned.push(...forgeFourWeekPlan.map((p,i)=>({id:"forge-four-week-"+i,date:p[0],sport:p[1],title:p[2],duration:p[3]||"",distance:"",notes:p[4]})));
+ db.settings=db.settings&&typeof db.settings==="object"?db.settings:{};
+ db.settings.forgeFourWeekPlanImported=true;
+ persist();
+}
+
 db.recovery=Array.isArray(db.recovery)?db.recovery:[];db.recovery.forEach(r=>{delete r.rhr;delete r.hrv});
 
 db.settings=db.settings&&typeof db.settings==='object'?db.settings:{raceDate:'',raceName:'',raceGoal:'',runThreshold:'',bikeFtp:'',swimCss:''};
