@@ -9,7 +9,7 @@ The training log has no checkout, subscription, payment form, or in-app purchase
 - Keep Cloudflare Workers on its Free plan; do not upgrade or enable paid add-ons.
 - The app cannot inspect or guarantee the billing status of Google or Cloudflare accounts. If you need an absolute guarantee of zero external charges, do not deploy or connect the AI Worker.
 - The browser requires an explicit checkbox confirmation each time the page is opened or refreshed before sending an AI request.
-- The Worker is hard-coded to Gemini 2.5 Flash, limits requests to 5 per IP per UTC day, caps input sizes and output tokens, and counts failed provider attempts too. These controls limit usage; they do not override provider billing settings.
+- The Worker is hard-coded to Gemini 3.5 Flash-Lite, limits requests to 5 per IP per UTC day, caps input sizes and output tokens, and counts failed provider attempts too. These controls limit usage; they do not override provider billing settings.
 
 ## 1. Gemini API key
 
