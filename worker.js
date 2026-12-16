@@ -64,7 +64,7 @@ export default {
       try { plan = JSON.parse(reply); } catch { return Response.json({ error: "Steve Kerr returned an invalid plan. Try again." }, { status: 502, headers: cors }); }
       if (!plan || !Array.isArray(plan.sessions)) return Response.json({ error: "The generated plan is incomplete. Try again." }, { status: 502, headers: cors });
       const allowed = new Set(["run","bike","swim","strength","brick","rest"]);
-      plan.sessions = plan.sessions.slice(0, 35).filter(s => /^\d{4}-\\d{2}-\\d{2}$/.test(String(s.date)) && allowed.has(s.sport)).map(s => ({
+      plan.sessions = plan.sessions.slice(0, 35).filter(s => /^\d{4}-\d{2}-\d{2}$/.test(String(s.date)) && allowed.has(s.sport)).map(s => ({
         date: String(s.date), sport: s.sport, title: String(s.title || s.sport).slice(0, 100),
         duration: Math.max(0, Math.min(600, Number(s.duration) || 0)), distance: Math.max(0, Math.min(1000, Number(s.distance) || 0)),
         notes: String(s.notes || "").slice(0, 1200)
