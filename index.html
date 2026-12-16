@@ -22,6 +22,73 @@ header h1,header p{margin-left:0}
  nav#sideNav{box-shadow:12px 0 35px #0008}
  main{margin-left:0!important;padding:12px!important}
 }
+
+/* FORGE v20.1 — visual refinement, especially calendar */
+:root{--forge-bg:#10171c;--forge-panel:#182229;--forge-panel-2:#202c33;--forge-line:#304047;--forge-text:#e8f0ef;--forge-muted:#9aabad;--forge-accent:#79cdb8}
+body{background:var(--forge-bg)!important;color:var(--forge-text)}
+header{background:linear-gradient(115deg,#111b20,#1b302f)!important;border-bottom:1px solid #293b40}
+header h1{letter-spacing:.17em}
+.card{background:var(--forge-panel)!important;border:1px solid var(--forge-line)!important;border-radius:15px!important;box-shadow:0 8px 24px #0002!important}
+h2{letter-spacing:-.02em}
+.btn{border:1px solid #3a4b51;background:#25343a;color:#e4eeec;transition:background .15s,border-color .15s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--forge-accent);border-color:var(--forge-accent);color:#10221e}
+.btn.primary:hover{background:#98decd}
+input,select,textarea{border:1px solid #3a4b51!important;border-radius:9px!important;background:#111b20!important;color:var(--forge-text)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #79cdb855!important;border-color:var(--forge-accent)!important}
+label{color:#bdcbca}
+.muted{color:var(--forge-muted)}
+/* Calendar layout */
+#calendar>.grid{align-items:start;gap:14px}
+#calendar>.grid>.card:first-child{padding:18px!important}
+#calendar #calMonth{font-size:20px;letter-spacing:-.035em}
+#calendar .calendar-grid{gap:7px;margin-top:18px}
+#calendar .calendar-day-head{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9fb1b0;padding:8px 2px}
+#calendar .calendar-day{position:relative;min-height:124px;padding:8px;background:#141f24;border:1px solid #2b3a40;border-radius:11px;transition:border-color .15s,background .15s}
+#calendar .calendar-day:hover{border-color:#50666b;background:#19272c}
+#calendar .calendar-day.outside{opacity:.38}
+#calendar .calendar-day.today{border:1px solid var(--forge-accent);background:#1a2b2b;box-shadow:inset 0 0 0 1px #79cdb822}
+#calendar .calendar-date{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:8px;background:#26353b;color:#dce8e5;font-size:11px;font-weight:800;margin-bottom:7px}
+#calendar .calendar-day.today .calendar-date{background:var(--forge-accent);color:#10221e}
+#calendar .calendar-session{position:relative;margin:5px 0;padding:7px 7px 6px 9px;border:1px solid #30464a;border-left:3px solid #79cdb8;border-radius:7px;background:#1d302f;color:#e1eeea;font-size:10px;line-height:1.3;overflow:hidden}
+#calendar .calendar-session.sport-run{border-left-color:#e3b875;background:#302b22}
+#calendar .calendar-session.sport-bike{border-left-color:#80b8e6;background:#202d39}
+#calendar .calendar-session.sport-swim{border-left-color:#77c9e0;background:#1d3039}
+#calendar .calendar-session.sport-strength{border-left-color:#c3a2e4;background:#2c2637}
+#calendar .calendar-session.sport-brick{border-left-color:#e29b82;background:#342723}
+#calendar .calendar-session-title{font-weight:750;overflow-wrap:anywhere}
+#calendar .calendar-session-meta{margin-top:3px;color:#b3c2bf;font-size:9px}
+#calendar .calendar-edit{margin-top:5px;padding:3px 6px;border:1px solid #526660;border-radius:5px;background:transparent;color:#c8ded7;font-size:9px;font-weight:700;cursor:pointer}
+#calendar .calendar-edit:hover{background:#2a4540}
+#calendar .calendar-add{width:100%;min-height:25px;margin-top:4px;padding:3px 5px;border:1px dashed #42565b;border-radius:6px;background:transparent;color:#a8c8bf;font-size:9px}
+#calendar .calendar-add:hover{background:#203632;border-color:var(--forge-accent)}
+#calendar #plannedList .entry{padding:12px 0;border-bottom:1px solid #2b3a40}
+#calendar #plannedList .entry .row{gap:7px}
+#calendar #plannedList .entry strong{line-height:1.4}
+#calendar #plannedList .pill{background:#263b3a;color:#b9d9d0}
+#calendar #adherence{padding:14px;border:1px solid #304047;border-radius:11px;background:#141f24}
+#calendar #adherence .metric{font-size:23px;color:var(--forge-accent)}
+@media(max-width:760px){
+ #calendar>.grid{gap:10px}
+ #calendar>.grid>.card:first-child{padding:12px!important}
+ #calendar .calendar-grid{gap:4px;margin-top:12px}
+ #calendar .calendar-day{min-height:100px;padding:5px 3px;border-radius:8px}
+ #calendar .calendar-day-head{font-size:8px;letter-spacing:.04em;padding:5px 0}
+ #calendar .calendar-date{width:21px;height:21px;border-radius:6px;font-size:10px;margin-bottom:5px}
+ #calendar .calendar-session{padding:5px 4px 4px 6px;margin:3px 0;font-size:9px}
+ #calendar .calendar-session-meta{font-size:8px}
+ #calendar .calendar-edit{font-size:8px;padding:2px 4px}
+ #calendar .calendar-add{font-size:8px;min-height:22px;padding:2px}
+ #calendar .row{gap:5px}
+ #calendar #calPrev,#calendar #calNext,#calendar #calToday{padding:8px 9px;font-size:10px}
+ #calendar #calMonth{font-size:16px}
+}
+@media(max-width:390px){
+ #calendar .calendar-day{min-height:88px}
+ #calendar .calendar-session-title{font-size:8px}
+ #calendar .calendar-session-meta{display:none}
+ #calendar .calendar-edit{margin-top:3px}
+}
 </style></head><body><header><button id="menuToggle" aria-label="Toggle navigation">☰</button><h1>FORGE</h1><p>Strength · Run · Swim · Bike</p></header><main>
 <nav id="sideNav"><button class="active" data-tab="home">Overview</button><button data-tab="log">Log workout</button><button data-tab="progress">Strength progress</button><button data-tab="weight">Body weight</button><button data-tab="plan">Edit plan</button><button data-tab="history">History & backup</button><button data-tab="performance">Performance</button><button data-tab="calendar">Calendar</button><button data-tab="ironman">Ironman</button><button data-tab="recovery">Recovery</button><button data-tab="reports">Reports</button><div id="customizeNav"><button id="customizeToggle" type="button">Customize menu</button><div id="navSettings"><div class="muted">Choose which sections appear in the sidebar.</div><div id="navChecks"></div><button class="btn small" id="showAllNav" type="button">Show all</button></div></div></nav>
 <section class="page active" id="home"><div class="grid">
@@ -170,7 +237,7 @@ $('saveZones').onclick=()=>{db.settings.runThreshold=$('runThreshold').value.tri
 let calendarMonth=new Date(today()+'T12:00:00');calendarMonth.setDate(1);
 function startPlanEdit(id){let p=db.planned.find(x=>String(x.id)===String(id));if(!p)return;$('planEditId').value=p.id;$('planDate').value=p.date;$('planSport').value=p.sport;$('planTitle').value=p.title||'';$('planDuration').value=p.duration||'';$('planDistance').value=p.distance||'';$('planNotes').value=p.notes||'';$('addPlanned').textContent='Save changes';$('cancelPlanEdit').style.display='block';$('planDate').scrollIntoView({behavior:'smooth',block:'center'});}
 function resetPlanEditor(){$('planEditId').value='';$('planTitle').value='';$('planDuration').value='';$('planDistance').value='';$('planNotes').value='';$('addPlanned').textContent='Add to calendar';$('cancelPlanEdit').style.display='none'}
-function drawMonthGrid(){let y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();$('calMonth').textContent=calendarMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});let first=new Date(y,m,1,12),offset=(first.getDay()+6)%7,start=new Date(y,m,1-offset,12),heads=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let html=heads.map(x=>'<div class="calendar-day-head">'+x+'</div>').join('');for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=todayKey(d),inMonth=d.getMonth()===m,items=db.planned.filter(p=>p.date===key);html+='<div class="calendar-day '+(inMonth?'':'outside')+' '+(key===today()?'today':'')+'"><div class="calendar-date">'+d.getDate()+'</div>'+items.map(p=>'<div class="calendar-session"><strong>'+esc(p.title||sportLabels[p.sport]||p.sport)+'</strong><div>'+esc(p.sport)+(p.duration?' · '+esc(p.duration)+'m':'')+'</div><button class="btn small" data-plan-edit="'+esc(p.id)+'" type="button">Edit</button></div>').join('')+'<button class="btn calendar-add" data-plan-new="'+key+'" type="button">+ Add</button></div>'} $('calendarGrid').innerHTML=html;$('calendarGrid').querySelectorAll('[data-plan-edit]').forEach(b=>b.onclick=()=>startPlanEdit(b.dataset.planEdit));$('calendarGrid').querySelectorAll('[data-plan-new]').forEach(b=>b.onclick=()=>{$('planDate').value=b.dataset.planNew;$('planTitle').focus();$('planDate').scrollIntoView({behavior:'smooth',block:'center'})})}
+function drawMonthGrid(){let y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();$('calMonth').textContent=calendarMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});let first=new Date(y,m,1,12),offset=(first.getDay()+6)%7,start=new Date(y,m,1-offset,12),heads=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let html=heads.map(x=>'<div class="calendar-day-head">'+x+'</div>').join('');for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=todayKey(d),inMonth=d.getMonth()===m,items=db.planned.filter(p=>p.date===key);html+='<div class="calendar-day '+(inMonth?'':'outside')+' '+(key===today()?'today':'')+'"><div class="calendar-date">'+d.getDate()+'</div>'+items.map(p=>'<div class="calendar-session sport-'+esc(p.sport)+'"><div class="calendar-session-title">'+esc(p.title||sportLabels[p.sport]||p.sport)+'</div><div class="calendar-session-meta">'+esc(sportLabels[p.sport]||p.sport)+(p.duration?' · '+esc(p.duration)+' min':'')+'</div><button class="calendar-edit" data-plan-edit="'+esc(p.id)+'" type="button" aria-label="Edit '+esc(p.title||sportLabels[p.sport]||p.sport)+'">Edit</button></div>').join('')+'<button class="btn calendar-add" data-plan-new="'+key+'" type="button">+ Add</button></div>'} $('calendarGrid').innerHTML=html;$('calendarGrid').querySelectorAll('[data-plan-edit]').forEach(b=>b.onclick=()=>startPlanEdit(b.dataset.planEdit));$('calendarGrid').querySelectorAll('[data-plan-new]').forEach(b=>b.onclick=()=>{$('planDate').value=b.dataset.planNew;$('planTitle').focus();$('planDate').scrollIntoView({behavior:'smooth',block:'center'})})}
 function drawCalendar(){let list=db.planned.slice().sort((a,b)=>a.date.localeCompare(b.date));drawMonthGrid();$('plannedList').innerHTML=list.length?list.map(p=>'<div class="entry"><div class="row"><strong class="grow">'+esc(p.date)+' · '+esc(p.title||sportLabels[p.sport]||p.sport)+'</strong><span class="pill">'+esc(p.sport)+'</span><button class="btn small" data-plan-edit="'+esc(p.id)+'" type="button">Edit</button><button class="btn danger small" data-plan-del="'+esc(p.id)+'" type="button">Delete</button></div><div class="muted">'+(p.duration?p.duration+' min · ':'')+(p.distance?p.distance+' '+(p.sport==='swim'?'m':'km')+' · ':'')+esc(p.notes||'')+'</div></div>').join(''):'<div class="empty">No planned workouts yet.</div>';document.querySelectorAll('[data-plan-edit]').forEach(b=>b.onclick=()=>startPlanEdit(b.dataset.planEdit));document.querySelectorAll('[data-plan-del]').forEach(b=>b.onclick=()=>{if(confirm('Delete this planned session?')){db.planned=db.planned.filter(x=>String(x.id)!==b.dataset.planDel);persist();drawCalendar()}});let wk=weekStart(today()),end=new Date(wk+'T12:00:00');end.setDate(end.getDate()+6);let to=todayKey(end),p=list.filter(x=>x.date>=wk&&x.date<=to),done=db.workouts.filter(x=>x.date>=wk&&x.date<=to);$('adherence').innerHTML='<div class="metric">'+p.length+' planned · '+done.length+' completed</div><div class="muted">This week, Monday–Sunday. Matching is date-and-sport based; log the completed workout separately.</div>'}
 $('calPrev').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()-1);drawMonthGrid()};$('calNext').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);drawMonthGrid()};$('calToday').onclick=()=>{calendarMonth=new Date(today()+'T12:00:00');calendarMonth.setDate(1);drawMonthGrid()};
 $('cancelPlanEdit').onclick=resetPlanEditor;
