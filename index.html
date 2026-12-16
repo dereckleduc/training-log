@@ -14,16 +14,14 @@ nav#sideNav button.active{background:#302025!important;color:#fff!important}
 #navSettings.open{display:block}
 #navSettings label{display:flex;align-items:center;gap:9px;margin:8px 0;color:#ddd;font-weight:500}
 #navSettings input{width:auto}
-main{margin-left:248px!important;max-width:1100px!important;padding:16px 22px!important}
+main{margin-left:0!important;max-width:1100px!important;padding:16px 22px!important}nav#sideNav{transform:translateX(-105%)}body.sidebar-open nav#sideNav{transform:translateX(0)}header{padding-left:64px!important}body.sidebar-open:after{content:'';position:fixed;inset:0;z-index:20;background:#0008}body.sidebar-open nav#sideNav{z-index:30}@media(min-width:761px){body.sidebar-open main{margin-left:248px!important}body.sidebar-open header{padding-left:270px!important}}
 header h1,header p{margin-left:0}
 .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}.calendar-day{min-height:104px;border:1px solid #34343e;border-radius:10px;padding:7px;background:#191920;min-width:0}.calendar-day.today{border-color:#d58b55}.calendar-day.outside{opacity:.4}.calendar-day-head{font-size:11px;color:#aaa;text-align:center;padding:6px 0}.calendar-date{font-size:12px;font-weight:700;margin-bottom:6px}.calendar-session{font-size:11px;line-height:1.3;padding:5px 6px;border-radius:6px;background:#302025;margin:4px 0;overflow-wrap:anywhere}.calendar-session button{font-size:10px!important;padding:2px 4px!important;margin-top:4px}.calendar-add{font-size:10px!important;padding:3px 5px!important;margin-top:3px}@media(max-width:600px){.calendar-grid{gap:3px}.calendar-day{min-height:82px;padding:4px;border-radius:7px}.calendar-day-head{font-size:9px}.calendar-date{font-size:10px}.calendar-session{font-size:9px;padding:3px}.calendar-session button{font-size:9px!important}}\n@media(max-width:760px){
  header{padding:15px 16px 15px 64px!important}
  #menuToggle{top:13px;left:12px}
- nav#sideNav{transform:translateX(-105%);box-shadow:12px 0 35px #0008}
- body.sidebar-open nav#sideNav{transform:translateX(0)}
+ nav#sideNav{box-shadow:12px 0 35px #0008}
  main{margin-left:0!important;padding:12px!important}
 }
-@media(min-width:761px){body.sidebar-collapsed nav#sideNav{transform:translateX(-105%)}body.sidebar-collapsed main{margin-left:0!important}body.sidebar-collapsed header{padding-left:64px!important}}
 </style></head><body><header><button id="menuToggle" aria-label="Toggle navigation">☰</button><h1>FORGE</h1><p>Strength · Run · Swim · Bike</p></header><main>
 <nav id="sideNav"><button class="active" data-tab="home">Overview</button><button data-tab="log">Log workout</button><button data-tab="progress">Strength progress</button><button data-tab="weight">Body weight</button><button data-tab="plan">Edit plan</button><button data-tab="history">History & backup</button><button data-tab="performance">Performance</button><button data-tab="calendar">Calendar</button><button data-tab="ironman">Ironman</button><button data-tab="recovery">Recovery</button><button data-tab="reports">Reports</button><div id="customizeNav"><button id="customizeToggle" type="button">Customize menu</button><div id="navSettings"><div class="muted">Choose which sections appear in the sidebar.</div><div id="navChecks"></div><button class="btn small" id="showAllNav" type="button">Show all</button></div></div></nav>
 <section class="page active" id="home"><div class="grid">
@@ -197,7 +195,8 @@ const navIds=[...document.querySelectorAll('#sideNav button[data-tab]')].map(b=>
 let visibleNav=(()=>{try{return JSON.parse(localStorage.getItem('forgeVisibleSections'))||navIds}catch(e){return navIds}})();
 function applyNavPrefs(){document.querySelectorAll('#sideNav button[data-tab]').forEach(b=>{b.style.display=visibleNav.includes(b.dataset.tab)?'block':'none'});$('navChecks').innerHTML=navIds.map(id=>{let b=document.querySelector('#sideNav button[data-tab="'+id+'"]');return '<label><input type="checkbox" data-nav-check="'+id+'" '+(visibleNav.includes(id)?'checked':'')+'> '+esc(b.textContent)+'</label>'}).join('');$('navChecks').querySelectorAll('[data-nav-check]').forEach(c=>c.onchange=()=>{let id=c.dataset.navCheck;if(c.checked){if(!visibleNav.includes(id))visibleNav.push(id)}else{if(id==='home'){c.checked=true;return}visibleNav=visibleNav.filter(x=>x!==id)}localStorage.setItem('forgeVisibleSections',JSON.stringify(visibleNav));applyNavPrefs();if(!visibleNav.includes(document.querySelector('.page.active')?.id))go('home')})}
 applyNavPrefs();
-$('menuToggle').onclick=()=>{if(innerWidth<=760)document.body.classList.toggle('sidebar-open');else document.body.classList.toggle('sidebar-collapsed')};
+$('menuToggle').onclick=()=>document.body.classList.toggle('sidebar-open');
+document.addEventListener('click',e=>{if(document.body.classList.contains('sidebar-open')&&innerWidth<=760&&!e.target.closest('#sideNav')&&!e.target.closest('#menuToggle'))document.body.classList.remove('sidebar-open')});
 $('customizeToggle').onclick=()=>$('navSettings').classList.toggle('open');
 $('showAllNav').onclick=()=>{visibleNav=[...navIds];localStorage.setItem('forgeVisibleSections',JSON.stringify(visibleNav));applyNavPrefs()};
 document.querySelectorAll('#sideNav button[data-tab]').forEach(b=>b.addEventListener('click',()=>document.body.classList.remove('sidebar-open')));
