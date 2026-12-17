@@ -202,7 +202,7 @@ const navIds=[...document.querySelectorAll('#sideNav button[data-tab]')].map(b=>
 let visibleNav=(()=>{try{return JSON.parse(localStorage.getItem('forgeVisibleSections'))||navIds}catch(e){return navIds}})();
 function applyNavPrefs(){document.querySelectorAll('#sideNav button[data-tab]').forEach(b=>{b.style.display=visibleNav.includes(b.dataset.tab)?'block':'none'});$('navChecks').innerHTML=navIds.map(id=>{let b=document.querySelector('#sideNav button[data-tab="'+id+'"]');return '<label><input type="checkbox" data-nav-check="'+id+'" '+(visibleNav.includes(id)?'checked':'')+'> '+esc(b.textContent)+'</label>'}).join('');$('navChecks').querySelectorAll('[data-nav-check]').forEach(c=>c.onchange=()=>{let id=c.dataset.navCheck;if(c.checked){if(!visibleNav.includes(id))visibleNav.push(id)}else{if(id==='home'){c.checked=true;return}visibleNav=visibleNav.filter(x=>x!==id)}localStorage.setItem('forgeVisibleSections',JSON.stringify(visibleNav));applyNavPrefs();if(!visibleNav.includes(document.querySelector('.page.active')?.id))go('home')})}
 applyNavPrefs();
-function closeSidebar(){document.body.classList.remove('sidebar-open','sidebar-collapsed')}
+function closeSidebar(){if(innerWidth<=760){document.body.classList.remove('sidebar-open')}else{document.body.classList.add('sidebar-collapsed')}}
 function toggleSidebar(){if(innerWidth<=760){document.body.classList.toggle('sidebar-open')}else{document.body.classList.toggle('sidebar-collapsed')}}
 $('menuToggle').onclick=toggleSidebar;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});
