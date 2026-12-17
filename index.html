@@ -203,7 +203,7 @@ let visibleNav=(()=>{try{return JSON.parse(localStorage.getItem('forgeVisibleSec
 function applyNavPrefs(){document.querySelectorAll('#sideNav button[data-tab]').forEach(b=>{b.style.display=visibleNav.includes(b.dataset.tab)?'block':'none'});$('navChecks').innerHTML=navIds.map(id=>{let b=document.querySelector('#sideNav button[data-tab="'+id+'"]');return '<label><input type="checkbox" data-nav-check="'+id+'" '+(visibleNav.includes(id)?'checked':'')+'> '+esc(b.textContent)+'</label>'}).join('');$('navChecks').querySelectorAll('[data-nav-check]').forEach(c=>c.onchange=()=>{let id=c.dataset.navCheck;if(c.checked){if(!visibleNav.includes(id))visibleNav.push(id)}else{if(id==='home'){c.checked=true;return}visibleNav=visibleNav.filter(x=>x!==id)}localStorage.setItem('forgeVisibleSections',JSON.stringify(visibleNav));applyNavPrefs();if(!visibleNav.includes(document.querySelector('.page.active')?.id))go('home')})}
 applyNavPrefs();
 function closeSidebar(){document.body.classList.remove('sidebar-open','sidebar-collapsed')}
-function toggleSidebar(){let open=innerWidth<=760?document.body.classList.contains('sidebar-open'):!document.body.classList.contains('sidebar-collapsed');closeSidebar();if(!open)document.body.classList.add(innerWidth<=760?'sidebar-open':'sidebar-collapsed')}
+function toggleSidebar(){if(innerWidth<=760){document.body.classList.toggle('sidebar-open')}else{document.body.classList.toggle('sidebar-collapsed')}}
 $('menuToggle').onclick=toggleSidebar;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});
 document.addEventListener('click',e=>{if(!e.target.closest('#sideNav')&&!e.target.closest('#menuToggle'))closeSidebar()});
