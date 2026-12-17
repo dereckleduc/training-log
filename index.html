@@ -24,6 +24,14 @@ header h1,header p{margin-left:0}
  main{margin-left:0!important;padding:12px!important}
 }
 @media(min-width:761px){body.sidebar-collapsed nav#sideNav{transform:translateX(-105%)}body.sidebar-collapsed main{margin-left:0!important}body.sidebar-collapsed header{padding-left:64px!important}}
+
+/* v19.5: replace the sliding sidebar with a simple toggleable menu panel */
+header{padding:15px 16px 15px 64px!important;min-height:68px!important}
+#menuToggle{position:fixed!important;z-index:1001!important;top:10px!important;left:12px!important}
+main{margin:0 auto!important;max-width:1100px!important;padding:16px 22px!important}
+nav#sideNav{display:none!important;position:fixed!important;z-index:1000!important;top:58px!important;left:12px!important;right:auto!important;bottom:auto!important;width:min(280px,calc(100vw - 24px))!important;max-height:calc(100dvh - 72px)!important;overflow-y:auto!important;flex-direction:column!important;flex-wrap:nowrap!important;padding:14px!important;border:1px solid #393943!important;border-radius:14px!important;background:#15151b!important;box-shadow:0 16px 50px #000b!important}
+nav#sideNav.menu-visible{display:flex!important}
+@media(max-width:760px){main{padding:12px!important}}
 </style></head><body><header><button id="menuToggle" aria-label="Toggle navigation">☰</button><h1>FORGE</h1><p>Strength · Run · Swim · Bike</p></header><main>
 <nav id="sideNav"><button class="active" data-tab="home">Overview</button><button data-tab="log">Log workout</button><button data-tab="progress">Strength progress</button><button data-tab="weight">Body weight</button><button data-tab="plan">Edit plan</button><button data-tab="history">History & backup</button><button data-tab="performance">Performance</button><button data-tab="calendar">Calendar</button><button data-tab="ironman">Ironman</button><button data-tab="recovery">Recovery</button><button data-tab="reports">Reports</button><div id="customizeNav"><button id="customizeToggle" type="button">Customize menu</button><div id="navSettings"><div class="muted">Choose which sections appear in the sidebar.</div><div id="navChecks"></div><button class="btn small" id="showAllNav" type="button">Show all</button></div></div></nav>
 <section class="page active" id="home"><div class="grid"><div class="card s12" id="dailyFocusCard"><div class="eyebrow">Daily focus</div><h2 id="dailyQuote" style="margin:7px 0 5px;font-size:18px;line-height:1.4"></h2><div class="row"><span class="muted" id="dailyQuoteAuthor"></span><span class="grow"></span><span class="pill" id="todayRecoveryStatus">Recovery check-in not completed</span><button class="btn small primary" type="button" id="openRecoveryToday">Morning check-in</button></div></div>
@@ -202,9 +210,12 @@ const navIds=[...document.querySelectorAll('#sideNav button[data-tab]')].map(b=>
 let visibleNav=(()=>{try{return JSON.parse(localStorage.getItem('forgeVisibleSections'))||navIds}catch(e){return navIds}})();
 function applyNavPrefs(){document.querySelectorAll('#sideNav button[data-tab]').forEach(b=>{b.style.display=visibleNav.includes(b.dataset.tab)?'block':'none'});$('navChecks').innerHTML=navIds.map(id=>{let b=document.querySelector('#sideNav button[data-tab="'+id+'"]');return '<label><input type="checkbox" data-nav-check="'+id+'" '+(visibleNav.includes(id)?'checked':'')+'> '+esc(b.textContent)+'</label>'}).join('');$('navChecks').querySelectorAll('[data-nav-check]').forEach(c=>c.onchange=()=>{let id=c.dataset.navCheck;if(c.checked){if(!visibleNav.includes(id))visibleNav.push(id)}else{if(id==='home'){c.checked=true;return}visibleNav=visibleNav.filter(x=>x!==id)}localStorage.setItem('forgeVisibleSections',JSON.stringify(visibleNav));applyNavPrefs();if(!visibleNav.includes(document.querySelector('.page.active')?.id))go('home')})}
 applyNavPrefs();
-function closeSidebar(){if(innerWidth<=760){document.body.classList.remove('sidebar-open')}else{document.body.classList.add('sidebar-collapsed')}}
-function toggleSidebar(){if(innerWidth<=760){document.body.classList.toggle('sidebar-open')}else{document.body.classList.toggle('sidebar-collapsed')}}
-$('menuToggle').onclick=toggleSidebar;
+const sideNav=$('sideNav');
+function closeSidebar(){sideNav.classList.remove('menu-visible');$('menuToggle').setAttribute('aria-expanded','false')}
+$('menuToggle').setAttribute('aria-expanded','false');
+$('menuToggle').setAttribute('aria-controls','sideNav');
+$('menuToggle').onclick=e=>{e.stopPropagation();let opened=sideNav.classList.toggle('menu-visible');$('menuToggle').setAttribute('aria-expanded',String(opened))};
+sideNav.addEventListener('click',e=>e.stopPropagation());
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});
 document.addEventListener('click',e=>{if(!e.target.closest('#sideNav')&&!e.target.closest('#menuToggle'))closeSidebar()});
 $('customizeToggle').onclick=()=>$('navSettings').classList.toggle('open');
